@@ -1,0 +1,72 @@
+# Root security, clean URL routing, and custom error documents for Nishad Inter College
+Options -Indexes -MultiViews
+DirectoryIndex index.php index.html
+
+# BEGIN ERROR_DOCUMENTS
+ErrorDocument 400 /error.php?code=400
+ErrorDocument 403 /error.php?code=403
+ErrorDocument 404 /error.php?code=404
+ErrorDocument 500 /error.php?code=500
+# END ERROR_DOCUMENTS
+
+# Block direct HTTP access to sensitive configuration, logs, SQL, locks, and hidden files
+<FilesMatch "(?i)^(\.env|\.htaccess|\.htpasswd|error\.log|setup\.sql|installed_config\.php|installed\.lock|.*\.log|.*\.sql|.*\.conf|.*\.bak|.*\.ini|.*\.lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal code directories (triggers ErrorDocument 403)
+    RewriteRule ^(config|includes|admin/includes)(/|$) - [F,L]
+
+    # BEGIN INSTALLER_ACCESS
+    RewriteRule ^install/?$ install.php [L,QSA,NC]
+    # END INSTALLER_ACCESS
+
+    # Canonical GET redirects: hide .php and .html file names in public URLs
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !/(admin|api)/ [NC]
+    RewriteCond %{THE_REQUEST} \s((?:/[^\s?]+)?)/index\.(?:php|html)(?:[\s?]|$) [NC]
+    RewriteRule ^ %1/ [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !/(admin|api)/ [NC]
+    RewriteCond %{THE_REQUEST} \s((?:/[^\s?]+)?)/blog-detail\.php\?slug=([^&\s]+)(?:&|\s|$) [NC]
+    RewriteRule ^ %1/blog/%2? [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !/(admin|api)/ [NC]
+    RewriteCond %{THE_REQUEST} \s((?:/[^\s?]+)?)/(admissions|courses|fees|notices|faculty|infrastructure|gallery|blogs|downloads|contact|verify-student|disclosure|privacy|terms)\.php(?:[\s?]|$) [NC]
+    RewriteRule ^ %1/%2 [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !/(admin|api)/ [NC]
+    RewriteCond %{THE_REQUEST} \s((?:/[^\s?]+)?)/sitemap\.php(?:[\s?]|$) [NC]
+    RewriteRule ^ %1/sitemap.xml [R=301,L]
+
+    # Internal clean extensionless routing
+    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.php?slug=$1 [L,QSA]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(admissions|courses|fees|notices|faculty|infrastructure|gallery|blogs|downloads|contact|verify-student|disclosure|privacy|terms)/?$ $1.php [L,QSA]
+
+    # Catch-all for unknown paths -> Custom branded 404 error page
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ error.php?code=404 [L,QSA]
+</IfModule>

@@ -1,0 +1,24 @@
+{
+  "name": "Nishad Inter College",
+  "short_name": "Nishad College",
+  "description": "Nishad Inter College, Vidya Nagar, Civil Lines, Basti - U.P. Board Nursery to 12th & ITI Portal",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#1A365D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/images/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "name": "Nishad Inter College",
+  "short_name": "Nishad College",
+  "description": "Premier U.P. Board Affiliated College offering Nursery to 12th (Science, Commerce, Arts) and Upcoming ITI at Vidya Nagar, Civil Lines, Basti (272001).",
+  "organization_type": "EducationalOrganization",
+  "postal_address": {
+    "street": "Vidya Nagar, Civil Lines",
+    "district": "Basti",
+    "state": "Uttar Pradesh",
+    "postal_code": "272001",
+    "country": "IN"
+  },
+  "contact": {
+    "phone": "+91-94150-18920",
+    "alt_phone": "+91-5542-289450",
+    "email": "info@nishadcollegebasti.edu.in"
+  },
+  "affiliations": [
+    "U.P. Board Prayagraj",
+    "NCVT (Upcoming ITI)"
+  ],
+  "academic_spectrum": [
+    "Pre-Primary (Nursery, LKG, UKG)",
+    "Primary (Class 1 to 5)",
+    "Middle (Class 6 to 8)",
+    "High School (Class 9 & 10 - UP Board)",
+    "Intermediate (Class 11 & 12 - Science PCM, Science PCB, Commerce, Arts)",
+    "Upcoming ITI (Electrician, Fitter, COPA, Solar)"
+  ],
+  "admissions_open": "Session 2026-27"
+}

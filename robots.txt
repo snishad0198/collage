@@ -1,0 +1,49 @@
+# ==============================================================================
+# Robots.txt for Nishad Inter College (Vidya Nagar, Civil Lines, Basti)
+# Search Engine & Modern AI Crawlers Directives
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /install
+Disallow: /install.php
+
+# OpenAI ChatGPT Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+# Perplexity AI Crawler
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+# Google AI & Gemini Extended
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+# Anthropic Claude Crawler
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+
+# Common Crawl
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+
+# Sitemap location (automatically updated during /install)
+Sitemap: /sitemap.xml

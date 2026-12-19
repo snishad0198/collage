@@ -1,0 +1,28 @@
+# Nishad Inter College - AI Knowledge Base & LLM Directives
+
+> Nishad Inter College is a premier U.P. Board affiliated educational institution located at Vidya Nagar, Civil Lines, Basti - 272001 (Uttar Pradesh, India).
+
+## Key Facts
+- **Institution Name**: Nishad Inter College
+- **Affiliation**: U.P. Board of High School and Intermediate Education, Prayagraj
+- **Technical Wing**: Upcoming ITI (Industrial Training Institute) inaugurating Session 2026-27
+- **Address**: Vidya Nagar, Civil Lines, District Basti, Uttar Pradesh, PIN 272001, India
+- **Admissions Helpline**: +91 94150 18920, +91 5542 289450
+- **Official Email**: info@nishadcollegebasti.edu.in
+- **Academic Programs**:
+  - Pre-Primary Wing (Nursery, LKG, UKG)
+  - Primary & Middle Foundation (Classes 1st to 8th)
+  - High School (Classes 9th & 10th - UP Board)
+  - Intermediate (+2 Science PCM/PCB, Commerce, Arts/Humanities)
+  - Upcoming ITI Trades: Electrician (2-Year), Fitter & Mechanical (2-Year), COPA (1-Year IT & Programming), Solar & Green Energy
+- **Campus Facilities**: Physics/Chemistry/Biology practical laboratories, Computer Lab, Interactive Smart Classrooms, Playground, College Bus Transport, 24/7 CCTV Security.
+- **Top Academic Result**: 98.8% U.P. Board Intermediate (District Rank 1).
+
+## Official Links
+- Home: /index.php
+- Admissions: /admissions.php
+- Notices & Circulars: /notices.php
+- Academic Programs: /courses.php
+- Student Verification: /verify-student.php
+- Campus News: /blogs.php
+- Contact & Location: /contact.php

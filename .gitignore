@@ -1,0 +1,17 @@
+# Installer & environment secrets
+.env
+.env.*
+config/installed_config.php
+config/installed.lock
+
+# Logs & runtime rate-limit state
+*.log
+error.log
+config/error.log
+config/ratelimit/*.json
+
+# Archives & OS metadata
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
