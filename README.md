@@ -2,6 +2,8 @@
 
 Full-stack PHP and MySQL web portal, admissions management system, and school CRM built for **Nishad Inter College** (Vidya Nagar, Civil Lines, Basti, U.P.).
 
+**Live Site:** https://collage-snishad.site.je/
+
 ## What Is Included
 
 - **Public Portal**: Academic wings (Nursery to 12th, U.P. Board & ITI), streams, faculty directory, infrastructure showcase, photo gallery, notices & ticker, blog/news, fee structure, downloads, online student verification, and admission/contact forms.
