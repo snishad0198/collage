@@ -24,13 +24,12 @@ if (is_file($lockFile) || is_file($installedConfigFile)) {
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
-    $safeReturnUrl = './';
-    if (is_file($installedConfigFile)) {
-        $cfg = @include $installedConfigFile;
-        if (is_array($cfg) && !empty($cfg['SITE_BASE_URL'])) {
-            $safeReturnUrl = rtrim((string)$cfg['SITE_BASE_URL'], '/') . '/';
-        }
-    }
+    $scheme = ((!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443) || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower(trim(explode(',', (string)$_SERVER['HTTP_X_FORWARDED_PROTO'])[0])) === 'https')) ? 'https' : 'http';
+    $rawHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $safeHost = preg_match('/^[a-zA-Z0-9.-]+(:\d{1,5})?$/', $rawHost) ? $rawHost : 'localhost';
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/install.php'));
+    $scriptDir = ($scriptDir === '/' || $scriptDir === '.') ? '' : rtrim($scriptDir, '/');
+    $safeReturnUrl = $scheme . '://' . $safeHost . $scriptDir . '/';
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>403 · Installer Disabled</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><style>:root{--color-background:#F7F4EE;--color-card:#FFFFFF;--color-foreground:#1F1B16;--color-muted:#524B42;--color-primary:#1A365D;--color-danger:#991B1B;--color-danger-bg:#FEE2E2;}*{box-sizing:border-box}body{font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--color-background);color:var(--color-foreground);display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;line-height:1.6}.card{max-width:480px;width:100%;background:var(--color-card);border:1px solid rgba(31,27,22,0.14);border-radius:14px;padding:36px 32px;text-align:center;box-shadow:0 8px 24px rgba(31,27,22,0.08)}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--color-danger-bg);color:var(--color-danger);font-size:0.8rem;font-weight:600;margin-bottom:16px}h1{font-family:"Newsreader",Georgia,serif;font-size:1.65rem;font-weight:500;margin:0 0 10px 0}p{margin:0 0 24px 0;color:var(--color-muted);font-size:0.95rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--color-primary);color:#FFFFFF;text-decoration:none;font-weight:500;font-size:0.92rem;transition:background 0.2s ease}.btn:hover{background:#142A4A}.btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}</style></head><body><main class="card" role="main"><div class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> HTTP 403 · Installer Locked</div><h1>Installer Disabled</h1><p>This website is already installed. For security, the <code>/install</code> setup route is permanently disabled for all visitors and administrators.</p><a class="btn" href="' . htmlspecialchars($safeReturnUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">Go to Website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></main></body></html>';
     exit;
 }
